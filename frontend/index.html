@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AI CA Assistant</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Login -->
+
+  <div class="login-page" id="loginPage">
+
+    <div class="login-card">
+
+      <div class="logo">
+
+        <i class="fa-solid fa-robot"></i>
+
+      </div>
+
+      <h1>AI CA Assistant</h1>
+
+      <p>
+        Intelligent Financial Analysis powered by AI
+      </p>
+
+      <input type="text" id="username" placeholder="Username">
+
+      <input type="password" id="password" placeholder="Password">
+
+      <button onclick="login()">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        Login
+      </button>
+
+    </div>
+
+  </div>
+
+
+
+
+
+  <!-- Dashboard -->
+
+  <div class="dashboard hidden" id="chatPage">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">
+
+        <i class="fa-solid fa-robot"></i>
+
+        <span>AI CA</span>
+
+      </div>
+
+      <nav>
+
+        <a href="#">
+          <i class="fa-solid fa-comments"></i>
+          Chat
+        </a>
+
+        <a href="#">
+          <i class="fa-solid fa-file-arrow-up"></i>
+          Upload
+        </a>
+
+        <a href="#">
+          <i class="fa-solid fa-chart-column"></i>
+          Reports
+        </a>
+
+        <a href="#">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          History
+        </a>
+
+        <a href="#">
+          <i class="fa-solid fa-gear"></i>
+          Settings
+        </a>
+
+      </nav>
+
+    </aside>
+
+
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+      <!-- Header -->
+
+      <header>
+
+        <div>
+
+          <h2>
+            AI CA Assistant
+          </h2>
+
+          <p>
+            Ask questions, upload files and generate reports.
+          </p>
+
+        </div>
+
+      </header>
+
+
+
+
+
+      <!-- Chat -->
+
+      <section class="chat-container">
+
+        <div id="chatBox">
+
+          <div class="ai-message">
+
+            👋 Hello!
+
+            I'm your AI CA Assistant.
+
+            Upload a financial document or ask me anything.
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+
+
+      <!-- Bottom -->
+
+      <div class="bottom-panel">
+
+        <div class="upload-card">
+
+          <h3>
+
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+
+            Upload Documents
+
+          </h3>
+
+          <input type="file" id="fileUpload">
+
+          <button onclick="uploadFile()">
+
+            <i class="fa-solid fa-upload"></i>
+
+            Upload File
+
+          </button>
+
+        </div>
+
+
+
+        <div class="message-box">
+
+          <input type="text" id="message" placeholder="Ask your question...">
+
+          <button onclick="sendMessage()">
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+          </button>
+
+        </div>
+
+
+
+        <button class="report-btn" onclick="generateReport()">
+
+          <i class="fa-solid fa-file-pdf"></i>
+
+          Generate Report
+
+        </button>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
