@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI CA Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Login Section -->
+    <div class="container" id="loginPage">
+        <h1>AI CA Assistant</h1>
+
+        <input type="text" id="username" placeholder="Enter Username">
+
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- Chat Section -->
+    <div class="container hidden" id="chatPage">
+
+        <h1>AI CA Assistant Chat</h1>
+
+        <div id="chatBox"></div>
+
+        <div class="input-area">
+            <input type="text" id="message" placeholder="Ask your question...">
+
+            <button onclick="sendMessage()">Send</button>
+        </div>
+
+        <h3>Upload File</h3>
+
+        <input type="file" id="fileUpload">
+
+        <button onclick="uploadFile()">Upload</button>
+
+        <br><br>
+
+        <button onclick="generateReport()">
+            Generate Report
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,592 @@
+/* ==========================
+   AI CA Assistant
+   Modern SaaS UI
+========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+
+  min-height: 100vh;
+
+  background: linear-gradient(-45deg,
+      #0f172a,
+      #111827,
+      #1e293b,
+      #312e81);
+
+  background-size: 400% 400%;
+
+  animation: bgMove 15s ease infinite;
+
+  color: white;
+
+  overflow: hidden;
+
+}
+
+@keyframes bgMove {
+
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------------- LOGIN ---------------- */
+
+.login-page {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  width: 100%;
+
+  height: 100vh;
+
+}
+
+.login-card {
+
+  width: 420px;
+
+  padding: 45px;
+
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, .08);
+
+  backdrop-filter: blur(25px);
+
+  border: 1px solid rgba(255, 255, 255, .15);
+
+  text-align: center;
+
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+
+  animation: fadeUp .8s ease;
+
+}
+
+.logo {
+
+  width: 85px;
+
+  height: 85px;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  background: #2563eb;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 36px;
+
+  margin-bottom: 25px;
+
+  box-shadow: 0 0 30px rgba(37, 99, 235, .5);
+
+}
+
+.login-card h1 {
+
+  font-size: 32px;
+
+  margin-bottom: 10px;
+
+}
+
+.login-card p {
+
+  color: #cbd5e1;
+
+  margin-bottom: 30px;
+
+  line-height: 1.5;
+
+}
+
+.login-card input {
+
+  width: 100%;
+
+  padding: 16px;
+
+  border: none;
+
+  outline: none;
+
+  border-radius: 12px;
+
+  margin-bottom: 18px;
+
+  background: #1e293b;
+
+  color: white;
+
+  font-size: 15px;
+
+}
+
+.login-card input::placeholder {
+
+  color: #94a3b8;
+
+}
+
+.login-card button {
+
+  width: 100%;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #3b82f6;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: .3s;
+
+}
+
+.login-card button:hover {
+
+  transform: translateY(-3px);
+
+  background: #2563eb;
+
+  box-shadow: 0 12px 30px rgba(37, 99, 235, .5);
+
+}
+
+/* ---------------- DASHBOARD ---------------- */
+
+.dashboard {
+
+  display: flex;
+
+  width: 100%;
+
+  height: 100vh;
+
+}
+
+/* Sidebar */
+
+.sidebar {
+
+  width: 260px;
+
+  background: rgba(255, 255, 255, .08);
+
+  backdrop-filter: blur(20px);
+
+  border-right: 1px solid rgba(255, 255, 255, .1);
+
+  padding: 30px;
+
+}
+
+.sidebar-logo {
+
+  font-size: 24px;
+
+  font-weight: 700;
+
+  display: flex;
+
+  gap: 12px;
+
+  align-items: center;
+
+  margin-bottom: 50px;
+
+}
+
+.sidebar nav {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+
+}
+
+.sidebar nav a {
+
+  color: #cbd5e1;
+
+  text-decoration: none;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  transition: .3s;
+
+  display: flex;
+
+  gap: 15px;
+
+  align-items: center;
+
+}
+
+.sidebar nav a:hover {
+
+  background: #2563eb;
+
+  color: white;
+
+  transform: translateX(8px);
+
+}
+
+/* Main */
+
+.main-content {
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 35px;
+
+}
+
+header {
+
+  margin-bottom: 25px;
+
+}
+
+header h2 {
+
+  font-size: 34px;
+
+}
+
+header p {
+
+  color: #94a3b8;
+
+  margin-top: 8px;
+
+}
+
+/* Chat */
+
+.chat-container {
+
+  flex: 1;
+
+  background: rgba(255, 255, 255, .08);
+
+  border: 1px solid rgba(255, 255, 255, .08);
+
+  border-radius: 22px;
+
+  padding: 25px;
+
+  overflow: hidden;
+
+}
+
+#chatBox {
+
+  height: 100%;
+
+  overflow-y: auto;
+
+  padding-right: 10px;
+
+}
+
+/* Messages */
+
+.ai-message,
+.bot-message {
+
+  width: max-content;
+
+  max-width: 70%;
+
+  padding: 15px 20px;
+
+  border-radius: 18px;
+
+  margin-bottom: 18px;
+
+  background: #1e293b;
+
+  animation: fadeUp .3s;
+
+}
+
+.user-message {
+
+  width: max-content;
+
+  max-width: 70%;
+
+  padding: 15px 20px;
+
+  border-radius: 18px;
+
+  margin-left: auto;
+
+  margin-bottom: 18px;
+
+  background: #2563eb;
+
+  animation: fadeUp .3s;
+
+}
+
+/* Bottom */
+
+.bottom-panel {
+
+  margin-top: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+
+}
+
+.upload-card {
+
+  background: rgba(255, 255, 255, .08);
+
+  border-radius: 18px;
+
+  padding: 20px;
+
+}
+
+.upload-card h3 {
+
+  margin-bottom: 15px;
+
+}
+
+.upload-card input {
+
+  width: 100%;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  background: #1e293b;
+
+  color: white;
+
+  border: none;
+
+}
+
+.upload-card button {
+
+  margin-top: 15px;
+
+  padding: 14px 25px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #3b82f6;
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: .3s;
+
+}
+
+.upload-card button:hover {
+
+  background: #2563eb;
+
+}
+
+.message-box {
+
+  display: flex;
+
+  gap: 15px;
+
+}
+
+.message-box input {
+
+  flex: 1;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #1e293b;
+
+  color: white;
+
+  outline: none;
+
+}
+
+.message-box button {
+
+  width: 60px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #3b82f6;
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: .3s;
+
+}
+
+.message-box button:hover {
+
+  background: #2563eb;
+
+  transform: scale(1.05);
+
+}
+
+.report-btn {
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #16a34a;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition: .3s;
+
+}
+
+.report-btn:hover {
+
+  background: #15803d;
+
+  transform: translateY(-3px);
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+
+  width: 8px;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+  background: #3b82f6;
+
+  border-radius: 20px;
+
+}
+
+/* Animation */
+
+@keyframes fadeUp {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+/* Responsive */
+
+@media(max-width:900px) {
+
+  .sidebar {
+
+    display: none;
+
+  }
+
+  .main-content {
+
+    padding: 20px;
+
+  }
+
+}
