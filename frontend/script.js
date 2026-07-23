@@ -1,85 +1,142 @@
+// =============================
+// AI CA Assistant Authentication
+// =============================
+
+// Show Signup
+function showSignup() {
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("signupCard").classList.remove("hidden");
+}
+
+// Show Login
+function showLogin() {
+  document.getElementById("signupCard").classList.add("hidden");
+  document.getElementById("loginCard").classList.remove("hidden");
+}
+
+// Open Forgot Password
+function openForgotPassword() {
+  document.getElementById("forgotModal").classList.remove("hidden");
+}
+
+// Close Forgot Password
+function closeForgotPassword() {
+  document.getElementById("forgotModal").classList.add("hidden");
+}
+
+// =============================
+// LOGIN
+// =============================
+
 function login() {
-  let username = document.getElementById("username").value;
-  let password = document.getElementById("password").value;
 
-  if (username !== "" && password !== "") {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
 
-    document
-      .getElementById("loginPage")
-      .classList.add("hidden");
+  if (username === "" || password === "") {
 
-    document
-      .getElementById("chatPage")
-      .classList.remove("hidden");
-
-  } else {
     alert("Please enter username and password.");
-  }
-}
 
-function sendMessage() {
-
-  let input = document.getElementById("message");
-  let chatBox = document.getElementById("chatBox");
-
-  let userText = input.value;
-
-  if (userText === "") {
     return;
+
   }
 
-  chatBox.innerHTML +=
-    `<div class="user-message">
-            ${userText}
-        </div>`;
+  // Fake login for now
+  localStorage.setItem("user", username);
 
-  let botReply = getBotReply(userText);
+  alert("Login Successful 🎉");
 
-  setTimeout(() => {
+  // Redirect to dashboard
+  window.location.href = "dashboard.html";
 
-    chatBox.innerHTML +=
-      `<div class="bot-message">
-                ${botReply}
-            </div>`;
-
-    chatBox.scrollTop = chatBox.scrollHeight;
-
-  }, 500);
-
-  input.value = "";
 }
 
-function getBotReply(message) {
+// =============================
+// SIGNUP
+// =============================
 
-  message = message.toLowerCase();
+function signup() {
 
-  if (message.includes("gst")) {
-    return "GST information will be shown here.";
+  const name = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const username = document.getElementById("newUsername").value.trim();
+  const password = document.getElementById("newPassword").value.trim();
+  const confirm = document.getElementById("confirmPassword").value.trim();
+
+  if (name === "" || email === "" || username === "" || password === "") {
+
+    alert("Please fill all fields.");
+
+    return;
+
   }
 
-  if (message.includes("tax")) {
-    return "Tax calculation module will be added.";
+  if (password !== confirm) {
+
+    alert("Passwords do not match.");
+
+    return;
+
   }
 
-  if (message.includes("report")) {
-    return "Report generation is available.";
-  }
+  alert("Account Created Successfully 🎉");
 
-  return "Sorry, I did not understand your question.";
+  showLogin();
+
 }
 
-function uploadFile() {
+// =============================
+// RESET PASSWORD
+// =============================
 
-  let file = document.getElementById("fileUpload").files[0];
+function resetPassword() {
 
-  if (file) {
-    alert("File uploaded: " + file.name);
-  } else {
-    alert("Please select a file.");
+  const email = document.getElementById("resetEmail").value.trim();
+
+  if (email === "") {
+
+    alert("Enter your email.");
+
+    return;
+
   }
+
+  alert("Password reset link sent to\n" + email);
+
+  closeForgotPassword();
+
 }
 
-function generateReport() {
+// =============================
+// ENTER KEY SUPPORT
+// =============================
 
-  alert("Report generated successfully.");
+document.addEventListener("keydown", function (e) {
+
+  if (e.key === "Enter") {
+
+    if (!document.getElementById("loginCard").classList.contains("hidden")) {
+
+      login();
+
+    }
+
+  }
+
+});
+
+// =============================
+// Close Modal when clicking outside
+// =============================
+
+window.onclick = function (e) {
+
+  const modal = document.getElementById("forgotModal");
+
+  if (e.target === modal) {
+
+    closeForgotPassword();
+
+  }
+
 }
