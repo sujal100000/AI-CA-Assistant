@@ -1,217 +1,365 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CA Assistant</title>
 
-  <title>AI CA Assistant</title>
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- Login -->
+<div class="container">
 
-  <div class="login-page" id="loginPage">
+    <!-- LEFT SIDE -->
 
-    <div class="login-card">
+    <div class="left-panel">
 
-      <div class="logo">
+        <div class="brand">
 
-        <i class="fa-solid fa-robot"></i>
+            <div class="logo">
+                🤖
+            </div>
 
-      </div>
+            <h1>AI CA Assistant</h1>
 
-      <h1>AI CA Assistant</h1>
+            <p>
+                Intelligent Financial Analysis Platform powered by AI.
+            </p>
 
-      <p>
-        Intelligent Financial Analysis powered by AI
-      </p>
+        </div>
 
-      <input type="text" id="username" placeholder="Username">
+        <div class="hero-content">
 
-      <input type="password" id="password" placeholder="Password">
+            <h2>
+                Smarter Accounting Starts Here.
+            </h2>
 
-      <button onclick="login()">
-        <i class="fa-solid fa-right-to-bracket"></i>
-        Login
-      </button>
+            <p>
+
+                Analyze GST Reports
+
+                <br><br>
+
+                Generate Financial Statements
+
+                <br><br>
+
+                AI Powered Tax Assistance
+
+                <br><br>
+
+                Upload Balance Sheets
+
+                <br><br>
+
+                Instant Insights & Reports
+
+            </p>
+
+            <button class="learn-btn">
+
+                Learn More
+
+            </button>
+
+        </div>
 
     </div>
 
-  </div>
 
 
+    <!-- RIGHT SIDE -->
 
+    <div class="right-panel">
 
+        <!-- LOGIN -->
 
-  <!-- Dashboard -->
+        <div class="auth-card" id="loginCard">
 
-  <div class="dashboard hidden" id="chatPage">
+            <h2>
 
-    <!-- Sidebar -->
+                Welcome Back 👋
 
-    <aside class="sidebar">
+            </h2>
 
-      <div class="sidebar-logo">
+            <p>
 
-        <i class="fa-solid fa-robot"></i>
+                Login to continue
 
-        <span>AI CA</span>
+            </p>
 
-      </div>
+            <form>
 
-      <nav>
+                <div class="input-group">
 
-        <a href="#">
-          <i class="fa-solid fa-comments"></i>
-          Chat
-        </a>
+                    <label>
 
-        <a href="#">
-          <i class="fa-solid fa-file-arrow-up"></i>
-          Upload
-        </a>
+                        Username
 
-        <a href="#">
-          <i class="fa-solid fa-chart-column"></i>
-          Reports
-        </a>
+                    </label>
 
-        <a href="#">
-          <i class="fa-solid fa-clock-rotate-left"></i>
-          History
-        </a>
+                    <input
+                    id="username"
+                    type="text"
+                    placeholder="Enter Username">
 
-        <a href="#">
-          <i class="fa-solid fa-gear"></i>
-          Settings
-        </a>
+                </div>
 
-      </nav>
+                <div class="input-group">
 
-    </aside>
+                    <label>
 
+                        Password
 
+                    </label>
 
-    <!-- Main -->
+                    <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter Password">
 
-    <main class="main-content">
+                </div>
 
-      <!-- Header -->
+                <div class="remember-row">
 
-      <header>
+                    <label>
 
-        <div>
+                        <input type="checkbox">
 
-          <h2>
-            AI CA Assistant
-          </h2>
+                        Remember Me
 
-          <p>
-            Ask questions, upload files and generate reports.
-          </p>
+                    </label>
 
-        </div>
+                    <a href="#"
+                    onclick="openForgotPassword()">
 
-      </header>
+                        Forgot Password?
 
+                    </a>
 
+                </div>
 
+                <button
+                type="button"
+                class="primary-btn"
+                onclick="login()">
 
+                    Login
 
-      <!-- Chat -->
+                </button>
 
-      <section class="chat-container">
+            </form>
 
-        <div id="chatBox">
+            <div class="divider">
 
-          <div class="ai-message">
+                <span>OR</span>
 
-            👋 Hello!
+            </div>
 
-            I'm your AI CA Assistant.
+            <button class="google-btn">
 
-            Upload a financial document or ask me anything.
+                <i class="fa-brands fa-google"></i>
 
-          </div>
+                Continue with Google
 
-        </div>
+            </button>
 
-      </section>
+            <p class="bottom-text">
 
+                Don't have an account?
 
+                <a href="#"
+                onclick="showSignup()">
 
+                    Create Account
 
+                </a>
 
-      <!-- Bottom -->
-
-      <div class="bottom-panel">
-
-        <div class="upload-card">
-
-          <h3>
-
-            <i class="fa-solid fa-cloud-arrow-up"></i>
-
-            Upload Documents
-
-          </h3>
-
-          <input type="file" id="fileUpload">
-
-          <button onclick="uploadFile()">
-
-            <i class="fa-solid fa-upload"></i>
-
-            Upload File
-
-          </button>
+            </p>
 
         </div>
 
 
 
-        <div class="message-box">
 
-          <input type="text" id="message" placeholder="Ask your question...">
 
-          <button onclick="sendMessage()">
+        <!-- SIGNUP -->
 
-            <i class="fa-solid fa-paper-plane"></i>
+        <div class="auth-card hidden"
+        id="signupCard">
 
-          </button>
+            <h2>
+
+                Create Account
+
+            </h2>
+
+            <p>
+
+                Join AI CA Assistant
+
+            </p>
+
+            <form>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Full Name
+
+                    </label>
+
+                    <input
+                    id="fullName"
+                    type="text">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Email
+
+                    </label>
+
+                    <input
+                    id="email"
+                    type="email">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Username
+
+                    </label>
+
+                    <input
+                    id="newUsername"
+                    type="text">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Password
+
+                    </label>
+
+                    <input
+                    id="newPassword"
+                    type="password">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+
+                        Confirm Password
+
+                    </label>
+
+                    <input
+                    id="confirmPassword"
+                    type="password">
+
+                </div>
+
+                <button
+                type="button"
+                class="primary-btn"
+                onclick="signup()">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+            <p class="bottom-text">
+
+                Already have an account?
+
+                <a href="#"
+                onclick="showLogin()">
+
+                    Login
+
+                </a>
+
+            </p>
 
         </div>
 
+    </div>
 
+</div>
 
-        <button class="report-btn" onclick="generateReport()">
+<!-- Forgot Password Modal -->
 
-          <i class="fa-solid fa-file-pdf"></i>
+<div
+class="modal hidden"
+id="forgotModal">
 
-          Generate Report
+    <div class="modal-box">
+
+        <h2>
+
+            Reset Password
+
+        </h2>
+
+        <p>
+
+            Enter your registered email.
+
+        </p>
+
+        <input
+        id="resetEmail"
+        type="email"
+        placeholder="Email Address">
+
+        <button
+        class="primary-btn"
+        onclick="resetPassword()">
+
+            Send Reset Link
 
         </button>
 
-      </div>
+        <button
+        class="cancel-btn"
+        onclick="closeForgotPassword()">
 
-    </main>
+            Cancel
 
-  </div>
+        </button>
 
-  <script src="script.js"></script>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
 
 </body>
-
 </html>
