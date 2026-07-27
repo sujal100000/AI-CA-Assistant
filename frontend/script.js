@@ -2,6 +2,8 @@
 // AI CA Assistant Authentication
 // =============================
 
+const API_BASE_URL = "http://127.0.0.1:8000";
+
 // Show Signup
 function showSignup() {
   document.getElementById("loginCard").classList.add("hidden");
@@ -28,61 +30,91 @@ function closeForgotPassword() {
 // LOGIN
 // =============================
 
-function login() {
-
+async function login() {
   const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value.trim();
 
-  if (username === "" || password === "") {
-
+  if (!username || !password) {
     alert("Please enter username and password.");
-
     return;
-
   }
 
-  // Fake login for now
-  localStorage.setItem("user", username);
+  try {
+    const body = new URLSearchParams();
+    body.append("username", username);
+    body.append("password", password);
 
-  alert("Login Successful 🎉");
+    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body
+    });
 
-  // Redirect to dashboard
-  window.location.href = "dashboard.html";
+    const data = await response.json();
 
+    if (!response.ok) {
+      alert(data.detail || "Login failed.");
+      return;
+    }
+
+    localStorage.setItem("token", data.access_token);
+    window.location.href = "dashboard.html";
+  } catch (error) {
+    console.error(error);
+    alert("Unable to connect to the server.");
+  }
 }
 
 // =============================
 // SIGNUP
 // =============================
 
-function signup() {
-
+async function signup() {
   const name = document.getElementById("fullName").value.trim();
   const email = document.getElementById("email").value.trim();
   const username = document.getElementById("newUsername").value.trim();
   const password = document.getElementById("newPassword").value.trim();
   const confirm = document.getElementById("confirmPassword").value.trim();
 
-  if (name === "" || email === "" || username === "" || password === "") {
-
+  if (!name || !email || !username || !password) {
     alert("Please fill all fields.");
-
     return;
-
   }
 
   if (password !== confirm) {
-
     alert("Passwords do not match.");
-
     return;
-
   }
 
-  alert("Account Created Successfully 🎉");
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/signup`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        full_name: name,
+        email,
+        username,
+        password
+      })
+    });
 
-  showLogin();
+    const data = await response.json();
 
+    if (!response.ok) {
+      alert(data.detail || "Signup failed.");
+      return;
+    }
+
+    alert("Account created successfully! Please log in.");
+    showLogin();
+  } catch (error) {
+    console.error(error);
+    alert("Unable to connect to the server.");
+  }
 }
 
 // =============================
