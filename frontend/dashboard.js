@@ -2,14 +2,65 @@
 // AI CA Assistant Dashboard JS
 // =============================
 
+const API_BASE_URL = "http://127.0.0.1:8000";
+
 
 // Welcome Message
-window.addEventListener("load", () => {
+window.addEventListener("load", async () => {
+  const token = localStorage.getItem("token");
 
-  console.log("AI CA Assistant Dashboard Loaded");
+  if (!token) {
+    window.location.href = "index.html";
+    return;
+  }
 
-  scrollToBottom();
+  try {
+    const response = await fetch(`${API_BASE_URL}/profile`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
 
+    if (!response.ok) {
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+      return;
+    }
+
+    const user = await response.json();
+
+    const welcomeMessage = document.getElementById("welcomeMessage");
+    if (welcomeMessage) {
+      welcomeMessage.textContent = `Welcome back, ${user.full_name}`;
+    }
+
+    const profileName = document.getElementById("profileName");
+    if (profileName) {
+      profileName.textContent = user.full_name;
+    }
+
+    const profileEmail = document.getElementById("profileEmail");
+    if (profileEmail) {
+      profileEmail.textContent = user.email;
+    }
+
+    const profileAvatar = document.getElementById("profileAvatar");
+    if (profileAvatar) {
+      profileAvatar.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.full_name)}&background=16a34a&color=fff`;
+    }
+
+    const chatUserName = document.getElementById("chatUserName");
+    if (chatUserName) {
+      chatUserName.textContent = user.full_name;
+    }
+
+    console.log("Logged in as", user.username);
+    scrollToBottom();
+  } catch (error) {
+    console.error(error);
+    localStorage.removeItem("token");
+    window.location.href = "index.html";
+  }
 });
 
 
@@ -168,13 +219,10 @@ function scrollToBottom() {
 const logoutButton = document.querySelector(".logout-btn");
 
 logoutButton.addEventListener("click", () => {
-
   if (confirm("Are you sure you want to logout?")) {
-
+    localStorage.removeItem("token");
     window.location.href = "index.html";
-
   }
-
 });
 
 
@@ -208,7 +256,6 @@ function updateTime() {
 updateTime();
 
 setInterval(updateTime, 60000);
-
 // =============================
 // Upload System
 // =============================
@@ -286,47 +333,46 @@ fileInput.addEventListener("change", () => {
 // =============================
 
 function handleFiles(files) {
-
   if (files.length === 0) return;
-
   Array.from(files).forEach(file => {
-
     console.log("Uploading:", file.name);
-
-    simulateUpload(file);
-
+    uploadFile(file);
   });
+}
 
+async function uploadFile(file) {
+  const token = localStorage.getItem("token");
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/upload`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`
+      },
+      body: formData
+    });
+
+    if (!response.ok) {
+      throw new Error(`Upload failed: ${response.status}`);
+    }
+
+    await response.json();
+
+    showNotification(`${file.name} uploaded successfully ✅`);
+    addUploadedFile(file);
+  } catch (error) {
+    console.error("Upload error:", error);
+    showNotification(`❌ Failed to upload ${file.name}`);
+  }
 }
 
 
 // =============================
 // Simulate Upload
 // =============================
-
-function simulateUpload(file) {
-
-  let progress = 0;
-
-  const uploadInterval = setInterval(() => {
-
-    progress += 10;
-
-    console.log(`${file.name}: ${progress}%`);
-
-    if (progress >= 100) {
-
-      clearInterval(uploadInterval);
-
-      showNotification(`${file.name} uploaded successfully ✅`);
-
-      addUploadedFile(file);
-
-    }
-
-  }, 200);
-
-}
 
 
 
@@ -447,10 +493,10 @@ function showNotification(message) {
 // Save chat after every update
 function saveChat() {
 
-    localStorage.setItem(
-        "ai-ca-chat",
-        chatMessages.innerHTML
-    );
+  localStorage.setItem(
+    "ai-ca-chat",
+    chatMessages.innerHTML
+  );
 
 }
 
@@ -458,15 +504,15 @@ function saveChat() {
 
 function loadChat() {
 
-    const saved = localStorage.getItem("ai-ca-chat");
+  const saved = localStorage.getItem("ai-ca-chat");
 
-    if(saved){
+  if (saved) {
 
-        chatMessages.innerHTML = saved;
+    chatMessages.innerHTML = saved;
 
-        scrollToBottom();
+    scrollToBottom();
 
-    }
+  }
 
 }
 
@@ -480,195 +526,82 @@ loadChat();
 
 const originalSendMessage = sendMessage;
 
-sendMessage = function(){
+function showTyping() {
+  const typing = document.createElement("div");
 
-    const message = chatInput.value.trim();
+  typing.className = "message ai typing";
 
-    if(message==="") return;
+  typing.innerHTML = `
+        <div class="avatar">🤖</div>
+        <div class="bubble">Typing...</div>
+    `;
 
-    originalSendMessage();
+  chatMessages.appendChild(typing);
+  scrollToBottom();
 
+  return typing;
+}
+
+sendMessage = async function () {
+  const message = chatInput.value.trim();
+  if (message === "") return;
+
+  const userText = message;
+
+  originalSendMessage();
+  saveChat();
+
+  const typing = showTyping();
+
+  try {
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(`${API_BASE_URL}/chat`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        message: userText
+      })
+    });
+
+    typing.remove();
+
+    if (!response.ok) {
+      throw new Error("Failed to get AI response");
+    }
+
+    const data = await response.json();
+
+    const aiMessage = document.createElement("div");
+    aiMessage.className = "message ai";
+    aiMessage.innerHTML = `
+      <div class="avatar">🤖</div>
+      <div class="bubble">${data.response.replace(/\n/g, "<br>")}</div>
+    `;
+
+    chatMessages.appendChild(aiMessage);
+    scrollToBottom();
     saveChat();
 
-    fakeAIResponse(message);
+  } catch (error) {
+    typing.remove();
 
-};
-
-
-
-// ======================================
-// AI Typing Indicator
-// ======================================
-
-function showTyping(){
-
-    const typing = document.createElement("div");
-
-    typing.className="message ai typing";
-
-    typing.innerHTML=`
-
-        <div class="avatar">🤖</div>
-
-        <div class="bubble">
-
-            <i>AI is typing...</i>
-
-        </div>
-
+    const aiMessage = document.createElement("div");
+    aiMessage.className = "message ai";
+    aiMessage.innerHTML = `
+      <div class="avatar">⚠️</div>
+      <div class="bubble">Unable to contact the AI server. Please try again.</div>
     `;
 
-    chatMessages.appendChild(typing);
-
+    chatMessages.appendChild(aiMessage);
     scrollToBottom();
-
-    return typing;
-
-}
-
-
-
-// ======================================
-// AI Response Generator
-// ======================================
-
-function fakeAIResponse(userMessage){
-
-    const typing = showTyping();
-
-    setTimeout(()=>{
-
-        typing.remove();
-
-        const reply = generateReply(userMessage);
-
-        const aiMessage=document.createElement("div");
-
-        aiMessage.className="message ai";
-
-        aiMessage.innerHTML=`
-
-            <div class="avatar">
-
-                🤖
-
-            </div>
-
-            <div class="bubble">
-
-                ${reply}
-
-            </div>
-
-        `;
-
-        chatMessages.appendChild(aiMessage);
-
-        scrollToBottom();
-
-        saveChat();
-
-    },1800);
-
-}
-
-
-
-// ======================================
-// Smart Replies
-// ======================================
-
-function generateReply(text){
-
-    text=text.toLowerCase();
-
-    if(text.includes("gst")){
-
-        return `
-        GST (Goods and Services Tax) is an indirect tax in India.
-
-        I can help you with:
-        <br><br>
-        ✔ GST Registration
-        <br>
-        ✔ GST Return Filing
-        <br>
-        ✔ Input Tax Credit
-        <br>
-        ✔ GST Penalties
-        `;
-    }
-
-    if(text.includes("itr")){
-
-        return `
-        Income Tax Return filing depends on your income source.
-
-        I can guide you through:
-
-        <br><br>
-
-        ✔ ITR-1
-
-        <br>
-
-        ✔ ITR-2
-
-        <br>
-
-        ✔ ITR-3
-
-        <br>
-
-        ✔ Deductions under 80C
-
-        `;
-    }
-
-    if(text.includes("audit")){
-
-        return `
-        Audit includes examination of financial records.
-
-        I can help with:
-
-        <br><br>
-
-        ✔ Tax Audit
-
-        <br>
-
-        ✔ Internal Audit
-
-        <br>
-
-        ✔ Statutory Audit
-
-        `;
-    }
-
-    if(text.includes("hello") ||
-       text.includes("hi")){
-
-        return "Hello Sujal 👋<br><br>How can I assist you today?";
-    }
-
-    if(text.includes("thanks")){
-
-        return "You're welcome 😊 Happy to help!";
-    }
-
-    return `
-    I understand your query.
-
-    <br><br>
-
-    Once connected to our FastAPI backend,
-    I'll generate intelligent AI responses using
-    Gemini/OpenAI instead of predefined replies.
-    `;
-
-}
+    saveChat();
+    console.error(error);
+  }
+};
 
 
 
@@ -676,13 +609,13 @@ function generateReply(text){
 // Clear Chat
 // ======================================
 
-function clearChat(){
+function clearChat() {
 
-    if(confirm("Delete entire chat history?")){
+  if (confirm("Delete entire chat history?")) {
 
-        localStorage.removeItem("ai-ca-chat");
+    localStorage.removeItem("ai-ca-chat");
 
-        chatMessages.innerHTML=`
+    chatMessages.innerHTML = `
 
         <div class="message ai">
 
@@ -706,7 +639,7 @@ function clearChat(){
 
         `;
 
-    }
+  }
 
 }
 
@@ -716,21 +649,21 @@ function clearChat(){
 // Add Clear Chat Button
 // ======================================
 
-const clearButton=document.createElement("button");
+const clearButton = document.createElement("button");
 
-clearButton.innerText="Clear Chat";
+clearButton.innerText = "Clear Chat";
 
-clearButton.style.marginLeft="10px";
+clearButton.style.marginLeft = "10px";
 
-clearButton.style.background="#ef4444";
+clearButton.style.background = "#ef4444";
 
-clearButton.style.color="white";
+clearButton.style.color = "white";
 
-clearButton.style.padding="10px 15px";
+clearButton.style.padding = "10px 15px";
 
-clearButton.style.borderRadius="10px";
+clearButton.style.borderRadius = "10px";
 
-clearButton.onclick=clearChat;
+clearButton.onclick = clearChat;
 
 document.querySelector(".card-header").appendChild(clearButton);
 
@@ -740,22 +673,22 @@ document.querySelector(".card-header").appendChild(clearButton);
 // Suggested Prompts
 // ======================================
 
-const suggestions=[
+const suggestions = [
 
-"Explain GST",
+  "Explain GST",
 
-"How to file ITR?",
+  "How to file ITR?",
 
-"What is Tax Audit?",
+  "What is Tax Audit?",
 
-"Sections under 80C"
+  "Sections under 80C"
 
 ];
 
 console.log("Suggested Prompts:");
 
-suggestions.forEach(prompt=>{
+suggestions.forEach(prompt => {
 
-    console.log(prompt);
+  console.log(prompt);
 
 });
