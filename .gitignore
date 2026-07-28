@@ -1,6 +1,14 @@
-venv/
-.venv/
-backend/venv/
+# Python
 __pycache__/
 *.pyc
+venv/
+
+# Environment variables
 .env
+
+# Database
+*.db
+
+# User uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep
