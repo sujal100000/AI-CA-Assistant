@@ -7,6 +7,7 @@ from app.database.database import Base, engine
 from app.models.user import User
 from fastapi import Depends
 from app.dependencies.auth import get_current_user
+from app.api.report import router as report_router
 
 # Create all database tables
 Base.metadata.create_all(bind=engine)
@@ -20,9 +21,10 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "http://127.0.0.1:3000",
+        "http://localhost:3000",
         "http://127.0.0.1:5500",
         "http://localhost:5500",
-        "null"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -32,6 +34,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(chat_router)
 app.include_router(upload_router)
+app.include_router(report_router)
 
 
 @app.get("/")
