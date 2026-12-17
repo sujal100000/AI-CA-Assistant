@@ -1,5 +1,6 @@
 from datetime import datetime
-import os
+from io import BytesIO
+from html import escape
 
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -14,20 +15,8 @@ from reportlab.platypus import (
 )
 
 
-def generate_report(analysis: dict, filename: str):
-    """
-    Generate a professional PDF report from document analysis.
-    """
-
-    # Create reports folder
-    reports_dir = "reports"
-    os.makedirs(reports_dir, exist_ok=True)
-
-    # Create output filename
-    base_name = os.path.splitext(os.path.basename(filename))[0]
-    pdf_filename = f"{base_name}_AI_Report.pdf"
-    pdf_path = os.path.join(reports_dir, pdf_filename)
-
+def generate_report(analysis: dict) -> bytes:
+    pdf_path = BytesIO()
     # PDF document
     doc = SimpleDocTemplate(
         pdf_path,
@@ -71,10 +60,10 @@ def generate_report(analysis: dict, filename: str):
 
     # Title
     story.append(
-        Paragraph("AI CA Assistant Report", title_style)
+        Paragraph("AI CA Assistant | Draft for review", title_style)
     )
 
-    # Generated date
+    story.append(Paragraph("AI output from up to 12,000 characters. Check against the original.", body_style))
     generated_on = datetime.now().strftime("%d %B %Y %I:%M %p")
 
     story.append(
@@ -93,7 +82,7 @@ def generate_report(analysis: dict, filename: str):
 
     story.append(
         Paragraph(
-            str(analysis.get("document_type", "Unknown")),
+            escape(str(analysis.get("document_type", "Unknown"))),
             body_style,
         )
     )
@@ -105,7 +94,7 @@ def generate_report(analysis: dict, filename: str):
 
     story.append(
         Paragraph(
-            str(analysis.get("summary", "")),
+            escape(str(analysis.get("summary", ""))),
             body_style,
         )
     )
@@ -122,7 +111,7 @@ def generate_report(analysis: dict, filename: str):
             ListFlowable(
                 [
                     ListItem(
-                        Paragraph(str(item), bullet_style)
+                        Paragraph(escape(str(item)), bullet_style)
                     )
                     for item in important_details
                 ],
@@ -147,7 +136,7 @@ def generate_report(analysis: dict, filename: str):
             ListFlowable(
                 [
                     ListItem(
-                        Paragraph(str(risk), bullet_style)
+                        Paragraph(escape(str(risk)), bullet_style)
                     )
                     for risk in risks
                 ],
@@ -157,7 +146,7 @@ def generate_report(analysis: dict, filename: str):
         )
     else:
         story.append(
-            Paragraph("No significant risks identified.", body_style)
+            Paragraph("No risks listed. Verify independently.", body_style)
         )
 
     # Recommendations
@@ -172,7 +161,7 @@ def generate_report(analysis: dict, filename: str):
             ListFlowable(
                 [
                     ListItem(
-                        Paragraph(str(rec), bullet_style)
+                        Paragraph(escape(str(rec)), bullet_style)
                     )
                     for rec in recommendations
                 ],
@@ -188,4 +177,4 @@ def generate_report(analysis: dict, filename: str):
     # Build PDF
     doc.build(story)
 
-    return pdf_path
+    return pdf_path.getvalue()

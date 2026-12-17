@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime
-from datetime import datetime
+from datetime import timezone, datetime
 
 from app.database.database import Base
 
@@ -17,4 +17,4 @@ class User(Base):
 
     hashed_password = Column(String(255), nullable=False)
 
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))

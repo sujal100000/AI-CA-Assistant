@@ -2,7 +2,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 # SQLite database URL
-DATABASE_URL = "sqlite:///./ai_ca.db"
+from pathlib import Path
+
+DATABASE_URL = "sqlite:///" + str(Path(__file__).resolve().parents[2] / "ai_ca.db")
 
 # Create the database engine
 engine = create_engine(
