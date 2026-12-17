@@ -12,3 +12,10 @@ venv/
 # User uploaded files
 backend/uploads/*
 !backend/uploads/.gitkeep
+.DS_Store
+.venv/
+*.db-*
+backend/reports/*
+!backend/reports/.gitkeep
+.env.*
+!.env.example
