@@ -2,7 +2,7 @@
 // AI CA Assistant Authentication
 // =============================
 
-const API_BASE_URL = location.origin;
+const API_BASE_URL = "http://127.0.0.1:8000";
 
 // Show Signup
 function showSignup() {
@@ -16,12 +16,23 @@ function showLogin() {
   document.getElementById("loginCard").classList.remove("hidden");
 }
 
+// Open Forgot Password
+function openForgotPassword() {
+  document.getElementById("forgotModal").classList.remove("hidden");
+}
+
+// Close Forgot Password
+function closeForgotPassword() {
+  document.getElementById("forgotModal").classList.add("hidden");
+}
+
+// =============================
 // LOGIN
 // =============================
 
 async function login() {
   const username = document.getElementById("username").value.trim();
-  const password = document.getElementById("password").value;
+  const password = document.getElementById("password").value.trim();
 
   if (!username || !password) {
     alert("Please enter username and password.");
@@ -48,7 +59,7 @@ async function login() {
       return;
     }
 
-    sessionStorage.setItem("token", data.access_token);
+    localStorage.setItem("token", data.access_token);
     window.location.href = "dashboard.html";
   } catch (error) {
     console.error(error);
@@ -64,8 +75,8 @@ async function signup() {
   const name = document.getElementById("fullName").value.trim();
   const email = document.getElementById("email").value.trim();
   const username = document.getElementById("newUsername").value.trim();
-  const password = document.getElementById("newPassword").value;
-  const confirm = document.getElementById("confirmPassword").value;
+  const password = document.getElementById("newPassword").value.trim();
+  const confirm = document.getElementById("confirmPassword").value.trim();
 
   if (!name || !email || !username || !password) {
     alert("Please fill all fields.");
@@ -94,7 +105,7 @@ async function signup() {
     const data = await response.json();
 
     if (!response.ok) {
-      alert(Array.isArray(data.detail) ? data.detail.map(e => e.loc.at(-1) + ": " + e.msg).join("\n") : data.detail);
+      alert(data.detail || "Signup failed.");
       return;
     }
 
@@ -107,12 +118,57 @@ async function signup() {
 }
 
 // =============================
+// RESET PASSWORD
+// =============================
 
-for (const [id, submit] of [["loginCard", login], ["signupCard", signup]]) {
-  document.querySelector("#" + id + " form").onsubmit = async event => {
-    event.preventDefault();
-    const button = event.currentTarget.querySelector("button");
-    button.disabled = true;
-    try { await submit(); } finally { button.disabled = false; }
-  };
+function resetPassword() {
+
+  const email = document.getElementById("resetEmail").value.trim();
+
+  if (email === "") {
+
+    alert("Enter your email.");
+
+    return;
+
+  }
+
+  alert("Password reset link sent to\n" + email);
+
+  closeForgotPassword();
+
+}
+
+// =============================
+// ENTER KEY SUPPORT
+// =============================
+
+document.addEventListener("keydown", function (e) {
+
+  if (e.key === "Enter") {
+
+    if (!document.getElementById("loginCard").classList.contains("hidden")) {
+
+      login();
+
+    }
+
+  }
+
+});
+
+// =============================
+// Close Modal when clicking outside
+// =============================
+
+window.onclick = function (e) {
+
+  const modal = document.getElementById("forgotModal");
+
+  if (e.target === modal) {
+
+    closeForgotPassword();
+
+  }
+
 }

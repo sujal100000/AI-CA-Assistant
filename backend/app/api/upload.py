@@ -1,42 +1,22 @@
-from secrets import token_hex
-from threading import Lock, Timer
-from fastapi import APIRouter, Depends, HTTPException, UploadFile
-
-from app.dependencies.auth import get_current_user
-from app.services.document_service import extract_pdf_text
+from fastapi import APIRouter, UploadFile, File
+import shutil
+import os
 
 router = APIRouter()
-LIMIT = 5 * 1024 * 1024
-_documents = {}
-_lock = Lock()
 
+UPLOAD_FOLDER = "uploads"
 
-def discard(key):
-    with _lock:
-        _documents.pop(key, None)
-
-
-def document_text(filename: str, user=Depends(get_current_user)):
-    with _lock:
-        text = _documents.get((user.id, filename))
-    if text is None:
-        raise HTTPException(404, "Document unavailable. Upload it again.")
-    return text
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
 @router.post("/upload")
-def upload_file(file: UploadFile, user=Depends(get_current_user)):
-    data = file.file.read(LIMIT + 1)
-    if len(data) > LIMIT:
-        raise HTTPException(413, "Maximum PDF size is 5 MiB.")
-    text = extract_pdf_text(data)
-    handle = token_hex(16)
-    key = (user.id, handle)
-    with _lock:
-        if len(_documents) >= 100:
-            raise HTTPException(503, "Document capacity reached. Try again later.")
-        _documents[key] = text
-    timer = Timer(600, discard, args=(key,))
-    timer.daemon = True
-    timer.start()
-    return {"filename": handle, "characters": len(text)}
+async def upload_file(file: UploadFile = File(...)):
+    file_path = os.path.join(UPLOAD_FOLDER, file.filename)
+
+    with open(file_path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    return {
+        "filename": file.filename,
+        "message": "File uploaded successfully"
+    }

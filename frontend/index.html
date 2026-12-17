@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI CA Assistant</title>
 
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -43,7 +53,7 @@
 
                     <br><br>
 
-                    Review PDF summaries
+                    Generate Financial Statements
 
                     <br><br>
 
@@ -55,10 +65,15 @@
 
                     <br><br>
 
-                    Download draft reports
+                    Instant Insights & Reports
 
                 </p>
 
+                <button class="learn-btn">
+
+                    Learn More
+
+                </button>
 
             </div>
 
@@ -86,31 +101,51 @@
 
                 </p>
 
-                <form method="post">
+                <form>
 
                     <div class="input-group">
 
-                        <label for="username">
+                        <label>
 
                             Username
 
                         </label>
-                        <input required id="username" type="text" placeholder="Enter Username">
+
+                        <input id="username" type="text" placeholder="Enter Username">
 
                     </div>
 
                     <div class="input-group">
 
-                        <label for="password">
+                        <label>
 
                             Password
 
                         </label>
-                        <input required id="password" type="password" placeholder="Enter Password">
+
+                        <input id="password" type="password" placeholder="Enter Password">
 
                     </div>
 
-                    <button type="submit" class="primary-btn">
+                    <div class="remember-row">
+
+                        <label>
+
+                            <input type="checkbox">
+
+                            Remember Me
+
+                        </label>
+
+                        <a href="#" onclick="openForgotPassword()">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
+                    <button type="button" class="primary-btn" onclick="login()">
 
                         Login
 
@@ -118,6 +153,19 @@
 
                 </form>
 
+                <div class="divider">
+
+                    <span>OR</span>
+
+                </div>
+
+                <button class="google-btn">
+
+                    <i class="fa-brands fa-google"></i>
+
+                    Continue with Google
+
+                </button>
 
                 <p class="bottom-text">
 
@@ -153,64 +201,69 @@
 
                 </p>
 
-                <form method="post">
+                <form>
 
                     <div class="input-group">
 
-                        <label for="fullName">
+                        <label>
 
                             Full Name
 
                         </label>
-                        <input required id="fullName" type="text">
+
+                        <input id="fullName" type="text">
 
                     </div>
 
                     <div class="input-group">
 
-                        <label for="email">
+                        <label>
 
                             Email
 
                         </label>
-                        <input required id="email" type="email">
+
+                        <input id="email" type="email">
 
                     </div>
 
                     <div class="input-group">
 
-                        <label for="newUsername">
+                        <label>
 
                             Username
 
                         </label>
-                        <input required id="newUsername" type="text">
+
+                        <input id="newUsername" type="text">
 
                     </div>
 
                     <div class="input-group">
 
-                        <label for="newPassword">
+                        <label>
 
                             Password
 
                         </label>
-                        <input required id="newPassword" minlength="8" placeholder="8+ characters, max 72 bytes" type="password">
+
+                        <input id="newPassword" type="password">
 
                     </div>
 
                     <div class="input-group">
 
-                        <label for="confirmPassword">
+                        <label>
 
                             Confirm Password
 
                         </label>
-                        <input required id="confirmPassword" type="password">
+
+                        <input id="confirmPassword" type="password">
 
                     </div>
 
-                    <button type="submit" class="primary-btn">
+                    <button type="button" class="primary-btn" onclick="signup()">
 
                         Create Account
 
@@ -236,6 +289,41 @@
 
     </div>
 
+    <!-- Forgot Password Modal -->
+
+    <div class="modal hidden" id="forgotModal">
+
+        <div class="modal-box">
+
+            <h2>
+
+                Reset Password
+
+            </h2>
+
+            <p>
+
+                Enter your registered email.
+
+            </p>
+
+            <input id="resetEmail" type="email" placeholder="Email Address">
+
+            <button class="primary-btn" onclick="resetPassword()">
+
+                Send Reset Link
+
+            </button>
+
+            <button class="cancel-btn" onclick="closeForgotPassword()">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+    </div>
 
     <script src="script.js"></script>
 
